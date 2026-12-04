@@ -209,17 +209,18 @@ presets:
     - mountPath: /etc/secret-volume
       name: powercloud-bot-key
       readOnly: true
-  env:
-    - name: TF_VAR_powervs_api_key
-      valueFrom:
-        secretKeyRef:
-          name: ibm-cloud-credentials
-          key: TF_VAR_powervs_api_key
+    - mountPath: /etc/ibmcloud-api-key
+      name: ibm-cloud-credentials
+      readOnly: true
   volumes:
     - name: powercloud-bot-key
       secret:
         defaultMode: 256
         secretName: bot-ssh-secret
+    - name: ibm-cloud-credentials
+      secret:
+        defaultMode: 256
+        secretName: ibm-cloud-credentials
 # Building Golang binaries
 - labels:
     preset-golang-build: "true"
