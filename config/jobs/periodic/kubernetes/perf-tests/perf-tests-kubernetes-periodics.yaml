@@ -53,6 +53,7 @@ periodics:
         echo CONTAINER_IMAGE: "registry.k8s.io/pause:3.10.1" >> $GOPATH/src/github.com/kubernetes/perf-tests/clusterloader2/testing/overrides/node_containerd.yaml
 
         kubetest2 tf --powervs-dns k8s-tests \
+          --powervs-api-key-file /etc/ibmcloud-api-key/key \
           --powervs-image-name CentOS-Stream-9 \
           --powervs-region lon --powervs-zone lon04 \
           --powervs-service-id b058c631-452a-433a-b7b0-b0f652cccd92 \
@@ -123,6 +124,7 @@ periodics:
         jq --arg key0 'k8s-build-version' --arg value0 $K8S_BUILD_VERSION '. | .[$key0]=$value0' <<<'{}' > $ARTIFACTS/metadata.json
 
         kubetest2 tf --powervs-dns k8s-tests \
+          --powervs-api-key-file /etc/ibmcloud-api-key/key \
           --powervs-image-name CentOS-Stream-9 \
           --powervs-region lon --powervs-zone lon04 \
           --powervs-service-id b058c631-452a-433a-b7b0-b0f652cccd92 \
