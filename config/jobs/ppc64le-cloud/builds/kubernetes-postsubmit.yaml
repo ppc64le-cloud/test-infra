@@ -68,7 +68,13 @@ postsubmits:
                 tar -zcvf kubernetes-client-linux-`go env GOARCH`.tar.gz --directory=_output/release-stage/ kubernetes/client/bin
                 tar -zcvf kubernetes-server-linux-`go env GOARCH`.tar.gz --directory=_output/release-stage/ kubernetes/server/bin
 
-                curl -v -X POST http://build-bot.prow:8090/build -H 'Content-Type: multipart/form-data' -F file1=@kubernetes-test-linux-`go env GOARCH`.tar.gz -F file2=@kubernetes-client-linux-`go env GOARCH`.tar.gz -F file3=@kubernetes-server-linux-`go env GOARCH`.tar.gz -F source=github.com/kubernetes/kubernetes.git -F commit=$GITCOMMIT -F project=kubernetes/master/golang/master
+                Status=$(curl -v -X POST http://build-bot.prow:8090/build -o /dev/null -w "%{http_code}" -H 'Content-Type: multipart/form-data' -F file1=@kubernetes-test-linux-`go env GOARCH`.tar.gz -F file2=@kubernetes-client-linux-`go env GOARCH`.tar.gz -F file3=@kubernetes-server-linux-`go env GOARCH`.tar.gz -F source=github.com/kubernetes/kubernetes.git -F commit=$GITCOMMIT -F project=kubernetes/master/golang/master)
+                echo "$Status" > status.txt
+                if [ "$Status" -ne 200 ]; then
+                  echo "Failed with status: $STATUS"
+                  exit 1
+                fi
+      
     - name: postsubmit-master-golang-kubernetes-unit-test-ppc64le
       cluster: k8s-ppc64le-cluster
       labels:
