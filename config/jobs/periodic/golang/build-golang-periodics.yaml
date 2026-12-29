@@ -37,7 +37,7 @@ periodics:
                 tar -czf go.tar.gz go
                 Status=$(curl -v -X POST http://build-bot.prow:8090/build --fail -o /dev/null -w "%{http_code}"   -H 'Content-Type: multipart/form-data' -F file=@go.tar.gz -F source=github.com/golang/go.git -F commit=$GITCOMMIT -F project=golang/master)
                 if [ "$Status" -ne 200 ]; then
-                  echo "Failed with status: $STATUS"
+                  echo "Failed with status: $Status"
                   exit 1
                 fi            
               else
